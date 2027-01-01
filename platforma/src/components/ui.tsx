@@ -3,10 +3,10 @@ import { initials } from '../lib/format';
 
 export function Logo({ sub = true }: { sub?: boolean }) {
   return (
-    <span className="logo" aria-label="FinEdu Trade">
+    <span className="logo" aria-label="FastStart">
       <span className="logo-bars" aria-hidden="true"><i /><i /><i /></span>
       <span>
-        <span className="logo-word">FinEdu<span>Trade</span></span>
+        <span className="logo-word">Fast<span>Start</span></span>
         {sub && <span className="logo-sub">Akademija za članove</span>}
       </span>
     </span>

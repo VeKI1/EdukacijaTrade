@@ -9,7 +9,7 @@ const MIN_SIMILARITY = Number(Deno.env.get('AI_MIN_SIMILARITY') ?? 0.3);
 const NO_INFO = 'Nemam dovoljno informacija u edukacijama na platformi da odgovorim na ovo pitanje. ' +
   'Pokušaj da ga postaviš drugačije ili ga postavi u Community delu, gde mentor i članovi mogu da pomognu.';
 
-const SYSTEM = `Ti si AI asistent FinEdu Trade akademije. Odgovaraš na srpskom jeziku (latinica), jasno i kratko, kao mentor početniku.
+const SYSTEM = `Ti si AI asistent FastStart akademije. Odgovaraš na srpskom jeziku (latinica), jasno i kratko, kao mentor početniku.
 
 PRAVILA — obavezna:
 1. Odgovaraš ISKLJUČIVO na osnovu numerisanih isečaka iz edukacija koje dobiješ u poruci. Ne koristiš svoje opšte znanje.
