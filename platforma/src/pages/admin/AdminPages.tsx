@@ -9,7 +9,7 @@ import { Alert, Avatar, Confirm, Empty, Spinner, useToast } from '../../componen
 import { IconUsers } from '../../components/icons';
 
 /* ── Okvir admin panela ───────────────────────────── */
-const TABS = [['/admin', 'Pregled'], ['/admin/edukacije', 'Edukacije'], ['/admin/kategorije', 'Sekcije'], ['/admin/korisnici', 'Korisnici'],
+const TABS = [['/admin', 'Pregled'], ['/admin/edukacije', 'Edukacije'], ['/admin/kategorije', 'Sekcije'], ['/admin/korisnici', 'Korisnici'], ['/admin/napredak', 'Napredak'],
   ['/admin/forum', 'Forum'], ['/admin/obavestenja', 'Obaveštenja'], ['/admin/ai', 'AI statistika']] as const;
 
 export function AdminLayout() {

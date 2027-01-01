@@ -12,6 +12,7 @@ import Assistant from './pages/app/Assistant';
 import { Categories, CategoryPage, Notifications, Profile, Saved } from './pages/app/MemberPages';
 import { Community, NewThread, ThreadPage } from './pages/app/Community';
 import { AdminLessons, LessonEditor } from './pages/admin/AdminLessons';
+import { AdminProgress } from './pages/admin/AdminProgress';
 import { AdminAI, AdminAnnouncements, AdminCategories, AdminForum, AdminHome, AdminLayout, AdminUsers } from './pages/admin/AdminPages';
 
 /** Link iz emaila za reset lozinke vodi na ekran za novu lozinku. */
@@ -60,6 +61,7 @@ export default function App() {
                     <Route path="edukacije/:id" element={<LessonEditor />} />
                     <Route path="kategorije" element={<AdminCategories />} />
                     <Route path="korisnici" element={<AdminUsers />} />
+                    <Route path="napredak" element={<AdminProgress />} />
                     <Route path="forum" element={<AdminForum />} />
                     <Route path="obavestenja" element={<AdminAnnouncements />} />
                     <Route path="ai" element={<AdminAI />} />

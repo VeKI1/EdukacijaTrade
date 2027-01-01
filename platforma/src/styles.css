@@ -372,3 +372,18 @@ mark { background: rgba(47, 211, 90, .25); color: var(--text); border-radius: 3p
   box-shadow: 0 8px 24px rgba(0, 0, 0, .6); transition: transform .25s var(--ease); }
 .card-link:hover .thumb .resume { transform: translate(-50%, -50%) scale(1.05); }
 .resume-btn { box-shadow: 0 6px 20px rgba(47, 211, 90, .25); }
+
+/* Admin → Napredak */
+.pr-row { cursor: pointer; }
+.pr-row:hover td { background: rgba(255, 255, 255, .02); }
+.pr-row[aria-expanded='true'] td { background: rgba(47, 211, 90, .04); }
+.pr-detail > td { background: var(--bg-2); padding: 18px !important; }
+.pr-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.pr-section { border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 16px; background: var(--surface, #0d1210); }
+.pr-lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pr-lessons li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.pr-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-2); flex-shrink: 0; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--green-ink); }
+.pr-dot.part { border-color: var(--green); }
+.pr-dot.ok { background: var(--green); border-color: var(--green); }
+.pr-when { min-width: 64px; text-align: right; }
