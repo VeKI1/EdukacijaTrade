@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { appUrl, errMsg, supabase, siteUrl } from '../../lib/supabase';
+import { appUrl, errMsg, supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { Alert, Logo, PageLoader } from '../../components/ui';
 import { IconCheck, IconClock, IconLock } from '../../components/icons';
@@ -9,7 +9,7 @@ function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div className="auth">
       <aside className="auth-side">
-        <a href={siteUrl}><Logo /></a>
+        <Link to="/prijava"><Logo /></Link>
         <svg className="chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
           <polyline fill="none" stroke="#2fd35a" strokeWidth="2.5"
             points="0,180 50,170 100,175 150,140 200,150 250,110 300,120 350,80 400,95 450,60 500,70 550,35 600,40" />
@@ -28,7 +28,7 @@ function AuthFrame({ children }: { children: ReactNode }) {
       </aside>
       <div className="auth-panel">
         <div className="auth-box page">
-          <a href={siteUrl} className="logo-mobile"><Logo sub={false} /></a>
+          <Link to="/prijava" className="logo-mobile"><Logo sub={false} /></Link>
           {children}
         </div>
       </div>
@@ -128,7 +128,7 @@ export function Register() {
         </div>
         <p className="hint">Najmanje {PW_MIN} karaktera, bar jedno slovo i jedan broj.</p>
         <label className="check"><input type="checkbox" name="terms" required />
-          <span>Prihvatam <a href={siteUrl + '#/'} className="green">uslove korišćenja</a> i razumem da trgovanje nosi rizik gubitka kapitala.</span>
+          <span>Prihvatam uslove korišćenja i razumem da trgovanje nosi rizik gubitka kapitala.</span>
         </label>
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Pravim nalog…' : 'Otvori nalog'}</button>
         <p className="muted small" style={{ textAlign: 'center' }}>Već imaš nalog? <Link to="/prijava" className="green">Prijavi se</Link></p>
@@ -228,7 +228,7 @@ export function AccountState({ kind }: { kind: 'pending' | 'blocked' }) {
       ) : (
         <>
           <h1>Nalog je blokiran</h1>
-          <p className="muted">Pristup ovom nalogu je privremeno onemogućen. Ako misliš da je u pitanju greška, javi nam se preko kontakt stranice.</p>
+          <p className="muted">Pristup ovom nalogu je privremeno onemogućen. Ako misliš da je u pitanju greška, javi se administratoru.</p>
         </>
       )}
       <div className="row row-wrap" style={{ marginTop: 20 }}>
@@ -237,7 +237,6 @@ export function AccountState({ kind }: { kind: 'pending' | 'blocked' }) {
             {checking ? 'Proveravam…' : 'Proveri ponovo'}
           </button>
         )}
-        <a href={siteUrl + '#/kontakt'} className="btn">Kontakt</a>
         <button className="btn btn-ghost" onClick={signOut}>Odjavi se</button>
       </div>
     </AuthFrame>
@@ -251,10 +250,9 @@ export function NotConfigured() {
       <p className="muted" style={{ marginTop: 8 }}>Kod platforme je postavljen, ali još nije povezan sa bazom podataka. Administrator treba da:</p>
       <ol className="muted stack" style={{ paddingLeft: 20, marginTop: 16 }}>
         <li>napravi Supabase projekat i pokrene SQL fajlove iz foldera <code>supabase/migrations</code>,</li>
-        <li>upiše <em>Project URL</em> i <em>anon public</em> ključ u fajl <code>app/config.js</code>.</li>
+        <li>upiše <em>Project URL</em> i <em>anon public</em> ključ u fajl <code>config.js</code>.</li>
       </ol>
       <p className="muted small" style={{ marginTop: 12 }}>Detaljno uputstvo je u fajlu <code>PLATFORMA.md</code> u repozitorijumu.</p>
-      <a href={siteUrl} className="btn" style={{ marginTop: 20 }}>Nazad na sajt</a>
     </AuthFrame>
   );
 }

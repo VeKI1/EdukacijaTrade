@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
-import { supabase, siteUrl } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { ago } from '../lib/format';
 import type { Notification } from '../lib/types';
 import { Avatar, Logo, PageLoader } from './ui';
 import {
-  IconBell, IconBookmark, IconChat, IconGrid, IconHome, IconLogout, IconMenu, IconPlay, IconShield, IconSpark, IconUser, IconUsers,
+  IconBell, IconBookmark, IconGrid, IconHome, IconLogout, IconMenu, IconPlay, IconShield, IconSpark, IconUser, IconUsers,
 } from './icons';
 
 const NAV = [
@@ -128,7 +128,6 @@ export function Layout() {
           </>
         )}
         <div className="sidebar-foot stack">
-          <a href={siteUrl} className="nav-link"><IconChat />Javni sajt</a>
           <div className="row card" style={{ padding: 12 }}>
             <Avatar name={profile?.full_name || profile?.email || ''} />
             <div className="grow">
